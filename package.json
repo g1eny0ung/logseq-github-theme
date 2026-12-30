@@ -5,8 +5,8 @@
   "author": "Yue Yang <g1enyy0ung@gmail.com>",
   "repository": "g1eny0ung/logseq-github-theme",
   "scripts": {
-    "build": "gulp build",
-    "watch": "gulp watch"
+    "build": "sass --no-source-map --no-error-css sass:dist",
+    "watch": "sass --watch --no-source-map --no-error-css sass:dist"
   },
   "logseq": {
     "themes": [
@@ -42,8 +42,6 @@
     "id": "logseq-github-theme"
   },
   "devDependencies": {
-    "gulp": "^5.0.1",
-    "gulp-sass": "^6.0.1",
     "sass": "^2.3.0"
   }
 }
