@@ -44,6 +44,6 @@
   "devDependencies": {
     "gulp": "^5.0.1",
     "gulp-sass": "^6.0.1",
-    "sass": "^1.97.2"
+    "sass": "^2.3.0"
   }
 }
