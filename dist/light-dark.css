@@ -18,6 +18,7 @@ div[data-refs-self*='"card"'] {
   border-radius: 4px;
 }
 .form-checkbox:checked {
+  vertical-align: middle;
   background-color: var(--done-emphasis);
   border-color: var(--done-fg);
 }
@@ -50,66 +51,26 @@ a.cloze:hover {
   box-shadow: none;
 }
 
-span.later .form-checkbox {
+:is(span, h1, h2, h3, h4, h5, h6):is(.later, .todo) > .form-checkbox {
   background-color: var(--neutral-emphasis);
   border-color: var(--neutral-fg);
 }
-span.later .block-marker.LATER {
+:is(span, h1, h2, h3, h4, h5, h6):is(.later, .todo) > .block-marker {
   color: var(--neutral-emphasis);
 }
-span.todo .form-checkbox {
-  background-color: var(--neutral-emphasis);
-  border-color: var(--neutral-fg);
-}
-span.todo .block-marker.TODO {
-  color: var(--neutral-emphasis);
-}
-span.now .form-checkbox {
+:is(span, h1, h2, h3, h4, h5, h6):is(.now, .doing, .in-progress) > .form-checkbox {
   background-color: var(--open-emphasis);
   border-color: var(--open-fg);
 }
-span.now .block-marker.NOW {
+:is(span, h1, h2, h3, h4, h5, h6):is(.now, .doing, .in-progress) > .block-marker {
   color: var(--open-emphasis);
 }
-span.doing .form-checkbox {
-  background-color: var(--open-emphasis);
-  border-color: var(--open-fg);
-}
-span.doing .block-marker.DOING {
-  color: var(--open-emphasis);
-}
-span.done {
-  display: inline-flex;
-  align-items: center;
-}
-span.in-progress .form-checkbox {
-  background-color: var(--open-emphasis);
-  border-color: var(--open-fg);
-}
-span.in-progress .block-marker.in-progress {
-  color: var(--open-emphasis);
-}
-span.wait .form-checkbox {
+:is(span, h1, h2, h3, h4, h5, h6):is(.wait, .waiting) > .form-checkbox {
   background-color: var(--attention-emphasis);
   border-color: var(--attention-fg);
 }
-span.wait .block-marker.wait {
+:is(span, h1, h2, h3, h4, h5, h6):is(.wait, .waiting) > .block-marker {
   color: var(--attention-emphasis);
-}
-span.waiting .form-checkbox {
-  background-color: var(--attention-emphasis);
-  border-color: var(--attention-fg);
-}
-span.waiting .block-marker.waiting {
-  color: var(--attention-emphasis);
-}
-span.canceled {
-  display: inline-flex;
-  align-items: center;
-}
-span.cancelled {
-  display: inline-flex;
-  align-items: center;
 }
 
 a.menu-link a {
@@ -242,6 +203,7 @@ html[data-theme=light] {
   --border-default: #d0d7de;
   --border-muted: hsla(210, 18%, 87%, 1);
   --shadow-large: 0 8px 24px rgba(140, 149, 159, 0.2);
+  --neutral-fg: var(--fg-muted);
   --neutral-emphasis: #6e7781;
   --neutral-muted: #818b981f;
   --accent-fg: #0969da;
@@ -319,6 +281,10 @@ html[data-theme=light] .cp__all_pages .actions .l .actions-wrap button.ui__butto
 html[data-theme=light] .cp__all_pages .actions.has-selected .l .actions-wrap button.ui__button {
   background-color: var(--danger-emphasis);
 }
+.light-theme .cp__right-sidebar .block-content,
+html[data-theme=light] .cp__right-sidebar .block-content {
+  --ls-page-inline-code-bg-color: inherit;
+}
 .light-theme .CodeMirror,
 html[data-theme=light] .CodeMirror {
   background: var(--neutral-muted);
@@ -344,6 +310,7 @@ html[data-theme=dark] {
   --border-default: #30363d;
   --border-muted: #21262d;
   --shadow-large: 0 8px 24px #010409;
+  --neutral-fg: var(--fg-muted);
   --neutral-emphasis: #6e7681;
   --neutral-muted: #656c7633;
   --accent-fg: #4493f8;

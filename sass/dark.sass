@@ -16,6 +16,7 @@ html[data-theme="dark"]
   --border-default: #30363d
   --border-muted: #21262d
   --shadow-large: 0 8px 24px #010409
+  --neutral-fg: var(--fg-muted)
   --neutral-emphasis: #6e7681
   --neutral-muted: #656c7633
   --accent-fg: #4493f8
@@ -85,17 +86,16 @@ html[data-theme="dark"]
   --color-level-5: var(--scale-gray-4)
   --color-level-6: var(--scale-gray-3)
 
-// all pages
-.cp__all_pages .actions
-  .l .actions-wrap button.ui__button
-    background-color: var(--neutral-muted) // different with light theme
-    opacity: 1
+  // all pages
+  .cp__all_pages .actions
+    .l .actions-wrap button.ui__button
+      background-color: var(--neutral-muted) // different with light theme
+      opacity: 1
 
-  &.has-selected .l .actions-wrap button.ui__button
-    background-color: var(--danger-emphasis)
+    &.has-selected .l .actions-wrap button.ui__button
+      background-color: var(--danger-emphasis)
 
-// code
-html[data-theme="dark"]
+  // code
   .CodeMirror
     background: var(--canvas-overlay) // different with light theme
 

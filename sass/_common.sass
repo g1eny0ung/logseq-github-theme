@@ -1,41 +1,3 @@
-@use 'sass:string'
-@use 'sass:list'
-
-$markers: later, todo, now, doing, done
-$special-markers: in-progress, wait, waiting, canceled, cancelled
-
-=marker-text($marker, $color)
-  @if list.index($markers, $marker)
-    .block-marker.#{string.to-upper-case($marker)}
-      color: var(--#{$color}-emphasis)
-  @else
-    .block-marker.#{$marker}
-      color: var(--#{$color}-emphasis)
-
-=marker($marker, $color)
-  &.#{$marker}
-    .form-checkbox
-      background-color: var(--#{$color}-emphasis)
-      border-color: var(--#{$color}-fg)
-
-    +marker-text($marker, $color)
-
-=align-strikethrough-marker($marker)
-  &.#{$marker}
-    display: inline-flex
-    align-items: center
-
-=markers
-  @each $marker in list.join($markers, $special-markers)
-    @if list.index([later, todo], $marker)
-      +marker($marker, neutral)
-    @if list.index([now, doing, in-progress], $marker)
-      +marker($marker, open)
-    @if list.index([done, canceled, cancelled], $marker)
-      +align-strikethrough-marker($marker)
-    @if list.index([wait, waiting], $marker)
-      +marker($marker, attention)
-
 ::-webkit-scrollbar-thumb
   border-radius: 6px
 
@@ -58,6 +20,7 @@ div[data-refs-self*='"card"']
   border-radius: 4px
 
   &:checked
+    vertical-align: middle
     background-color: var(--done-emphasis)
     border-color: var(--done-fg)
 
@@ -88,8 +51,23 @@ a.cloze
     box-shadow: none
 
 // markers
-span
-  +markers
+=marker($color)
+  > .form-checkbox
+    background-color: var(--#{$color}-emphasis)
+    border-color: var(--#{$color}-fg)
+
+  > .block-marker
+    color: var(--#{$color}-emphasis)
+
+:is(span, h1, h2, h3, h4, h5, h6)
+  &:is(.later, .todo)
+    +marker(neutral)
+
+  &:is(.now, .doing, .in-progress)
+    +marker(open)
+
+  &:is(.wait, .waiting)
+    +marker(attention)
 
 // menu-link
 a.menu-link

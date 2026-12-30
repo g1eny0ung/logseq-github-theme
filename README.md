@@ -5,10 +5,11 @@
 </p>
 <h1 align="center">logseq-github-theme</h1>
 
-<p align="center">😻 GitHub themes for <a href="https://logseq.com/">Logseq</a>.</p>
+<p align="center">😻 GitHub themes for <a href="https://github.com/logseq/og">Logseq OG</a>, the file-based version of Logseq.</p>
 <p align="center"><b>Now in Marketplace!</b> 🎉📢 You can install it via <b>Plugins -> Marketplace -> Themes</b>.</p>
 
-> This theme doesn't support Logseq's accent color. Because it will conflict with the colors in <https://primer.style/> (the design system for GitHub).
+> These themes target Logseq OG. We don't track changes in the database version of Logseq.
+> The themes use [GitHub Primer](https://primer.style/) colors and don't support custom accent colors.
 
 ## Screenshots
 
@@ -26,22 +27,20 @@ Here's how to install manually (But in most cases you don't need to do this):
 
 ### Offline
 
-Download the theme (e.g. `light.css`) into your notes folder and rename it to `logseq/custom.css`.
+Download a theme from [dist](./dist) (e.g. [light.css](./dist/light.css)) and save it as `logseq/custom.css` in your graph folder.
 
 ### Online
 
-Paste this line to your `logseq/custom.css`:
+Add this line at the top of `logseq/custom.css`.
 
 ```css
-@import url('https://cdn.jsdelivr.net/gh/g1eny0ung/logseq-github-theme@master/light.css');
+@import url('https://cdn.jsdelivr.net/gh/g1eny0ung/logseq-github-theme@main/dist/light.css');
 ```
 
-Or paste this line to your `logseq/config.edn`:
+Alternatively, add this entry inside the existing braces in `logseq/config.edn`.
 
 ```edn
-{
-  :custom-css-url "@import url('https://cdn.jsdelivr.net/gh/g1eny0ung/logseq-github-theme@master/light.css');"
-}
+:custom-css-url "https://cdn.jsdelivr.net/gh/g1eny0ung/logseq-github-theme@main/dist/light.css"
 ```
 
 ## License

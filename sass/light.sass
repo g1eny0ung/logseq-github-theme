@@ -16,6 +16,7 @@ html[data-theme="light"]
   --border-default: #d0d7de
   --border-muted: hsla(210, 18%, 87%, 1)
   --shadow-large: 0 8px 24px rgba(140, 149, 159, 0.2)
+  --neutral-fg: var(--fg-muted)
   --neutral-emphasis: #6e7781
   --neutral-muted: #818b981f
   --accent-fg: #0969da
@@ -85,17 +86,19 @@ html[data-theme="light"]
   --color-level-5: var(--scale-gray-4)
   --color-level-6: var(--scale-gray-5)
 
-// all pages
-.cp__all_pages .actions
-  .l .actions-wrap button.ui__button
-    background-color: var(--neutral-emphasis)
-    opacity: 1
+  // all pages
+  .cp__all_pages .actions
+    .l .actions-wrap button.ui__button
+      background-color: var(--neutral-emphasis)
+      opacity: 1
 
-  &.has-selected .l .actions-wrap button.ui__button
-    background-color: var(--danger-emphasis)
+    &.has-selected .l .actions-wrap button.ui__button
+      background-color: var(--danger-emphasis)
 
-// code
-html[data-theme="light"]
+  // code
+  .cp__right-sidebar .block-content
+    --ls-page-inline-code-bg-color: inherit
+
   .CodeMirror
     background: var(--neutral-muted)
 
